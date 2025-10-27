@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solo Leveling: Ventana del Sistema de Misiones Diarias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ================================================= */
+        /* 1. VARIABLES Y COLORES (NEGRO Y DORADO) */
+        /* ================================================= */
+        :root {
+            --color-fondo-principal: #121212; /* Negro muy oscuro */
+            --color-acento-dorado: #FFD700;  /* Dorado estándar */
+            --color-acento-claro: #F0E68C;   /* Amarillo claro para texto */
+            --color-texto-gris: #A9A9A9;     /* Gris oscuro para texto secundario */
+            --color-sombra-dorada: 0 0 10px rgba(255, 215, 0, 0.5); /* Resplandor dorado */
+        }
+
+        /* Estilos Generales y Fondo */
+        body {
+            font-family: 'Orbitron', monospace, sans-serif; /* Fuente de interfaz de sistema */
+            background-color: var(--color-fondo-principal);
+            color: var(--color-texto-gris);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Título Principal - Efecto Resplandor de Habilidad */
+        h1 {
+            color: var(--color-acento-dorado); 
+            font-size: 2.5em;
+            text-shadow: var(--color-sombra-dorada); 
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--color-acento-dorado);
+            padding-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        /* Contenedor principal (Flexbox) */
+        .contenedor-misiones {
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 25px; 
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* ================================================= */
+        /* 2. ESTILO DE LA TARJETA (VENTANA DEL SISTEMA) */
+        /* ================================================= */
+
+        .mision-card {
+            background-color: rgba(30, 30, 30, 0.95); /* Negro semi-transparente */
+            border-radius: 5px;
+            /* Borde Dorado Fino */
+            border: 1px solid var(--color-acento-dorado);
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.3); /* Sombra suave de resplandor */
+            padding: 20px;
+            width: 320px;
+            text-align: left;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            position: relative; 
+            overflow: hidden; 
+        }
+
+        /* Efecto Hover (Ventana Seleccionada) */
+        .mision-card:hover {
+            transform: translateY(-5px); 
+            box-shadow: var(--sombra-dorada); 
+            border-color: var(--color-acento-dorado);
+        }
+
+        .mision-card h2 {
+            color: var(--color-acento-claro);
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed var(--color-acento-dorado);
+        }
+
+        .mision-card p {
+            font-size: 0.95em;
+            margin: 8px 0;
+        }
+        
+        .mision-card .tiempo {
+            font-weight: bold;
+            color: var(--color-acento-dorado);
+            display: inline-block;
+            margin-right: 5px;
+            font-size: 1.05em;
+        }
+
+        /* Iconos de Misión (Font Awesome) */
+        .mision-card i {
+            color: var(--color-acento-dorado);
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+
+        /* ================================================= */
+        /* 3. CLASES DE ESTADO Y COMPONENTES DE INTERFAZ */
+        /* ================================================= */
+
+        /* Clase para tareas completadas/pasadas */
+        .mision-completa {
+            opacity: 0.5;
+            border-color: #6c757d;
+        }
+
+        /* Clase para el bloque de Recompensa/Habilidad (Planes Divertidos) */
+        .mision-habilidad {
+            border: 2px solid var(--color-acento-dorado);
+            background-color: #202020; /* Un negro ligeramente más claro */
+            box-shadow: var(--sombra-dorada);
+        }
+
+        /* Botón de Interfaz (Simula el cambio) */
+        .btn-interfaz {
+            display: block;
+            width: 95%;
+            padding: 10px;
+            margin-top: 15px;
+            background-color: var(--color-acento-dorado);
+            color: var(--color-fondo-principal);
+            border: none;
+            border-radius: 3px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-interfaz:hover {
+            background-color: var(--color-acento-claro);
+            transform: scale(1.02);
+        }
+
+        /* Footer con texto de Sistema */
+        footer {
+            margin-top: 50px;
+            padding: 15px;
+            background-color: #202020;
+            color: var(--color-acento-dorado);
+            border-top: 1px solid var(--color-acento-dorado);
+            font-size: 0.9em;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mision-card {
+                width: 90%; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>[SISTEMA] VENTANA DE MISIONES DIARIAS</h1>
+
+    <div class="contenedor-misiones">
+        
+        <div class="mision-card mision-completa">
+            <h2><i class="fas fa-history"></i> Misión Anterior: Mazmorra Colegial</h2>
+            <p><span class="tiempo">06:00 a 13:00:</span> **Asistencia al colegio.**</p>
+            <p style="color: green;"><i class="fas fa-check"></i> [COMPLETADA]</p>
+            <button class="btn-interfaz" disabled>YA RECIBISTE LA RECOMPENSA</button>
+        </div>
+
+        <div class="mision-card">
+            <h2><i class="fas fa-concierge-bell"></i> Misión de Reposición de Maná</h2>
+            <p><span class="tiempo">13:00 - 14:00:</span> **Almorzar y descansar.** <i class="fas fa-pizza-slice"></i></p>
+            <p><span class="tiempo">14:00 - 15:00:</span> **Meditar/Leer.** <i class="fas fa-brain"></i></p>
+            <button class="btn-interfaz">Aceptar Misión</button>
+        </div>
+
+        <div class="mision-card">
+            <h2><i class="fas fa-book-open"></i> Misión de Crecimiento (Obligatoria)</h2>
+            <p><span class="tiempo">15:00 - 16:00:</span> **Tareas/Curso.** <i class="fas fa-marker"></i></p>
+            <p><span class="tiempo">16:00 - 16:30:</span> **Flauta.** <i class="fas fa-music"></i></p>
+            <button class="btn-interfaz">Comenzar Entrenamiento</button>
+        </div>
+        
+        <div class="mision-card mision-habilidad">
+            <h2><i class="fas fa-bolt"></i> HABILIDAD ESPECIAL: Libera Potencial</h2>
+            
+            <p><strong><i class="fas fa-arrow-up"></i> TAREA: Movimiento y Organización</strong></p>
+            <p><span class="tiempo">17:00 - 19:00:</span> **Voleibol/ Hobbies/ Organizar/ Nueva Lista.**</p>
+            
+            <p><strong><i class="fas fa-gem"></i> TAREA: Expansión de Conocimiento</strong></p>
+            <p><span class="tiempo">19:00 - 20:00:</span> **Cosas Nuevas/ Economía.**</p>
+            <button class="btn-interfaz" style="background-color: #4CAF50;">¡GANAR EXPERIENCIA!</button>
+        </div>
+
+        <div class="mision-card">
+            <h2><i class="fas fa-bed"></i> Misión de Retirada y Sueño</h2>
+            <p><span class="tiempo">20:00 - ...:</span> **Cena, tiempo familiar, y rutina de sueño.**</p>
+            <p>*(Recuperación necesaria para el siguiente nivel.)*</p>
+            <button class="btn-interfaz">Establecer Alarma</button>
+        </div>
+
+    </div>
+
+    <footer>
+        [ALERTA DEL SISTEMA]: "Solo puedes subir de nivel si completas la misión diaria. No te rindas."
+    </footer>
+    
+    <script>
+        document.querySelectorAll('.btn-interfaz').forEach(button => {
+            if (!button.disabled) {
+                button.addEventListener('click', () => {
+                    const originalText = button.textContent;
+                    button.textContent = 'Misión Iniciada...';
+                    button.style.backgroundColor = '#8B4513'; // Color bronce
+                    setTimeout(() => {
+                        alert('¡Misión ' + originalText + ' activada!');
+                        button.textContent = originalText;
+                        button.style.backgroundColor = 'var(--color-acento-dorado)';
+                    }, 1000); 
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+Rutina con color negro
